@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral TikTok & Reels Hook Generator (2026)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #581c87 50%, #9333ea 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background: rgba(15, 23, 42, 0.94);
+            border: 1px solid rgba(192, 132, 252, 0.4);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 540px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        h1 { text-align: center; color: #d8b4fe; font-size: 25px; margin-bottom: 6px; }
+        p.subtitle { text-align: center; color: #cbd5e1; font-size: 14px; margin-bottom: 18px; }
+        .ad-space { width: 100%; min-height: 60px; margin: 12px 0; display: flex; justify-content: center; align-items: center; }
+        select, button {
+            width: 100%; padding: 13px; border-radius: 8px; font-size: 15px; margin-bottom: 14px; box-sizing: border-box;
+        }
+        select { background: #1e293b; color: white; border: 1px solid #4c1d95; }
+        button { background: linear-gradient(90deg, #9333ea, #ec4899); border: none; color: white; font-weight: bold; cursor: pointer; }
+        .hook-item {
+            background: rgba(255,255,255,0.07); padding: 12px; border-radius: 8px; margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px;
+        }
+        .copy-btn {
+            width: auto; padding: 6px 12px; margin: 0; font-size: 12px; background: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Viral TikTok & Reels Hook Generator</h1>
+        <p class="subtitle">Get scroll-stopping opening lines to boost your views fast</p>
+        <div class="ad-space"></div>
+        <select id="niche">
+            <option value="gaming">Gaming & Esports 🎮</option>
+            <option value="money">Make Money & Side Hustles 💸</option>
+            <option value="beauty">Beauty, Skincare & Fashion 💄</option>
+            <option value="fitness">Fitness & Weight Loss 💪</option>
+        </select>
+        <button onclick="getHooks()">Generate Viral Hooks 🚀</button>
+        <div id="hooksList"></div>
+        <div class="ad-space"></div>
+    </div>
+    <script>
+        const hooksData = {
+            gaming: [
+                "Stop playing [Game] until you change this one secret setting!",
+                "99% of players don't know this hidden trick in [Game]...",
+                "Can your PC or console actually survive this? Let's test it!",
+                "I tested the most broken loadout in [Game] so you don't have to."
+            ],
+            money: [
+                "3 free websites that feel illegal to know in 2026...",
+                "How I turned 1 hour of free time into a passive side hustle.",
+                "Stop scrolling if you want to start making money online with $0.",
+                "Nobody is talking about this simple online tool right now!"
+            ],
+            beauty: [
+                "I tried the viral skincare hack for 7 days and here is the truth...",
+                "Stop buying expensive products when this drugstore gem exists!",
+                "3 mistakes ruining your makeup routine without you noticing.",
+                "The exact glow-up routine I wish I knew 5 years ago."
+            ],
+            fitness: [
+                "3 foods you think are healthy that are actually stopping your weight loss.",
+                "Do this 5-minute routine every morning to transform your body.",
+                "How to lose stubborn belly fat without giving up your favorite meals.",
+                "Stop doing endless cardio! Try this science-backed method instead."
+            ]
+        };
+        function getHooks() {
+            const niche = document.getElementById('niche').value;
+            const list = document.getElementById('hooksList');
+            list.innerHTML = "";
+            hooksData[niche].forEach((hook, i) => {
+                list.innerHTML += `<div class="hook-item"><span id="h-${i}">${hook}</span><button class="copy-btn" onclick="copyH('h-${i}', this)">Copy</button></div>`;
+            });
+        }
+        function copyH(id, btn) {
+            navigator.clipboard.writeText(document.getElementById(id).innerText);
+            btn.innerText = "Copied!";
+            setTimeout(() => btn.innerText = "Copy", 1500);
+        }
+        window.onload = getHooks;
+    </script>
+</body>
+</html>
